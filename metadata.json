@@ -1,5 +1,6 @@
 {
   "name": "https://orcamentosecontratoscoordpatitour.vercel.app/",
   "description": "Ferramenta para criação, visualização e exportação de propostas e contratos de turismo pedagógico.",
-  "requestFramePermissions": []
+  "requestFramePermissions": [],
+  "majorCapabilities": []
 }

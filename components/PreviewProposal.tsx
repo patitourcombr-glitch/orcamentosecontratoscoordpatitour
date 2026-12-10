@@ -29,10 +29,14 @@ export const PreviewProposal: React.FC<PreviewProps> = ({ data, id = "proposal-p
       
       <div className="flex-1">
         {/* ================= HEADER ================= */}
-        <header className="flex justify-between items-end mb-6 border-b-2 border-patitour pb-4">
-          <div>
-            <h1 className="text-4xl font-bold text-patitour tracking-tight mb-1">Patitour</h1>
-            <p className="text-gray-500 tracking-widest text-[10px] uppercase font-bold">Turismo Pedagógico e Experiências</p>
+        <header className="flex justify-between items-center mb-6 border-b-2 border-patitour pb-4">
+          <div className="flex items-center">
+            <img
+              src="/logo-patitour-verde.png"
+              alt="Patitour - Turismo Pedagógico e Experiências"
+              className="h-24 w-24 object-contain"
+              referrerPolicy="no-referrer"
+            />
           </div>
           <div className="text-right">
             <div className="text-lg font-bold text-patitour uppercase mb-1">Proposta Nº {data.proposalNumber}</div>

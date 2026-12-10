@@ -4,9 +4,10 @@ import { Lock, Loader2, AlertCircle } from 'lucide-react';
 
 interface LoginProps {
   onLoginSuccess: () => void;
+  subtitle?: string;
 }
 
-export const Login: React.FC<LoginProps> = ({ onLoginSuccess }) => {
+export const Login: React.FC<LoginProps> = ({ onLoginSuccess, subtitle = 'Acesso Restrito' }) => {
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -32,12 +33,16 @@ export const Login: React.FC<LoginProps> = ({ onLoginSuccess }) => {
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-50 p-4 font-sans">
       <div className="w-full max-w-md bg-white rounded-3xl shadow-2xl p-10 border border-gray-100 animate-in fade-in zoom-in duration-500">
-        <div className="text-center mb-10">
-          <div className="inline-block p-4 rounded-2xl bg-patitour-lighter mb-4">
-            <Lock className="text-patitour" size={32} />
-          </div>
-          <h1 className="text-4xl font-bold text-patitour mb-2 tracking-tight">Patitour</h1>
-          <p className="text-gray-400 text-[10px] uppercase tracking-[0.3em] font-bold">Acesso Restrito</p>
+        <div className="text-center mb-8">
+          <img
+            src="/logo-patitour-verde.png"
+            alt="Patitour - Turismo Pedagógico e Experiências"
+            className="w-28 h-28 object-contain mx-auto mb-3"
+            referrerPolicy="no-referrer"
+          />
+          <p className="text-gray-400 text-[10px] uppercase tracking-[0.3em] font-bold flex items-center justify-center gap-1.5">
+            <Lock size={12} className="text-patitour" /> {subtitle}
+          </p>
         </div>
 
         <form onSubmit={handleLogin} className="space-y-6">

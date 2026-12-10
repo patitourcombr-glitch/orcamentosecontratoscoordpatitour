@@ -13,16 +13,29 @@ interface ContractProps {
   onDownloadPdf: () => void;
   id?: string;
   isSimulationMode?: boolean;
+  companyPhone?: string;
+  companyEmail?: string;
 }
 
-const COMPANY_PHONE = "5519997474575"; 
-const COMPANY_EMAIL = "patitour.com.br@gmail.com";
+const DEFAULT_PHONE = "5519997474575"; 
+const DEFAULT_EMAIL = "patitour.com.br@gmail.com";
 
-export const PreviewContract: React.FC<ContractProps> = ({ data, onUpdateData, onSignatureSave, onDownloadPdf, id = "contract-preview", isSimulationMode = false }) => {
+export const PreviewContract: React.FC<ContractProps> = ({
+  data,
+  onUpdateData,
+  onSignatureSave,
+  onDownloadPdf,
+  id = "contract-preview",
+  isSimulationMode = false,
+  companyPhone = DEFAULT_PHONE,
+  companyEmail = DEFAULT_EMAIL,
+}) => {
   const [showEmailOptions, setShowEmailOptions] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [hasSavedToCloud, setHasSavedToCloud] = useState(false);
   const today = new Date().toLocaleDateString('pt-BR');
+  const activePhone = companyPhone || DEFAULT_PHONE;
+  const activeEmail = companyEmail || DEFAULT_EMAIL;
 
   const handleBankingChange = (field: string, value: string) => {
     if (onUpdateData) {
@@ -89,24 +102,24 @@ Turma: ${data.grade || 'N/A'}
 Destino: ${data.logistics.destination || 'N/A'}
 Assinado por: ${data.coordinatorName || 'Cliente'}`;
     const encodedText = encodeURIComponent(text);
-    const whatsappUrl = `https://wa.me/${COMPANY_PHONE}?text=${encodedText}`;
+    const whatsappUrl = `https://wa.me/${activePhone}?text=${encodedText}`;
     window.open(whatsappUrl, '_blank');
   };
 
   const handleGmailWeb = () => {
     const { subject, body } = getMessageData();
-    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${COMPANY_EMAIL}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${activeEmail}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     window.open(gmailUrl, '_blank');
   };
 
   const handleDefaultEmailApp = () => {
     const { subject, body } = getMessageData();
-    const mailtoUrl = `mailto:${COMPANY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const mailtoUrl = `mailto:${activeEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     window.location.href = mailtoUrl;
   };
 
   const handleCopyEmail = () => {
-    navigator.clipboard.writeText(COMPANY_EMAIL);
+    navigator.clipboard.writeText(activeEmail);
     alert('E-mail copiado!');
   };
 
@@ -115,10 +128,18 @@ Assinado por: ${data.coordinatorName || 'Cliente'}`;
   return (
     <div className="flex flex-col gap-6 bg-gray-100 pb-20 relative min-h-full">
       <div id={id} className="a4-screen text-xs leading-relaxed relative bg-white flex flex-col font-sans text-gray-700 shadow-xl">
-        <header className="text-center mb-8 pb-4 border-b border-gray-300">
-          <h1 className="text-2xl font-bold text-patitour uppercase tracking-wide">Contrato de Prestação de Serviços</h1>
-          <p className="text-gray-500 text-[10px] uppercase tracking-widest mt-1">Patitour Turismo Pedagógico</p>
-          <p className="text-gray-400 text-[9px] mt-1">Ref. Proposta Comercial Nº {data.proposalNumber}</p>
+        <header className="flex items-center justify-between gap-4 mb-8 pb-4 border-b-2 border-patitour">
+          <img
+            src="/logo-patitour-verde.png"
+            alt="Patitour - Turismo Pedagógico e Experiências"
+            className="h-20 w-20 object-contain shrink-0"
+            referrerPolicy="no-referrer"
+          />
+          <div className="text-right">
+            <h1 className="text-xl font-bold text-patitour uppercase tracking-wide">Contrato de Prestação de Serviços</h1>
+            <p className="text-gray-500 text-[10px] uppercase tracking-widest mt-0.5">Patitour Turismo Pedagógico</p>
+            <p className="text-gray-400 text-[9px] mt-1">Ref. Proposta Comercial Nº {data.proposalNumber}</p>
+          </div>
         </header>
 
         <div className="space-y-4 text-justify">
@@ -324,7 +345,7 @@ Assinado por: ${data.coordinatorName || 'Cliente'}`;
                         </button>
                     </div>
                     <button onClick={handleCopyEmail} className="text-xs text-gray-400 w-full text-center hover:text-patitour">
-                      Copiar e-mail: {COMPANY_EMAIL}
+                      Copiar e-mail: {activeEmail}
                     </button>
                 </div>
              )}

@@ -1,3 +1,4 @@
+export type ProposalStatus = 'draft' | 'sent' | 'signed' | 'archived';
 
 export interface Logistics {
   destination: string;
@@ -52,7 +53,7 @@ export interface ProposalData {
   activitiesDescription: string;
   foodDescription: string;
   routeObservations: string;
-  
+
   // Blocos de Texto Editáveis (Regras e Cancelamento)
   cancellationTerms: string;
   documentationReq: string;
@@ -63,9 +64,70 @@ export interface ProposalData {
 
   // Checklists
   includedItems: string[];
-  
-  // Assinatura
+
+  // Assinatura e Metadados
   signatureBase64: string | null;
+  clientConfirmedAt?: string;
+  updatedAt?: string;
+}
+
+export interface RouteTemplate {
+  id: string;
+  name: string;
+  destination: string;
+  departureTime: string;
+  returnTime: string;
+  pricePerStudent: string;
+  paymentMethods: string;
+  activitiesDescription: string;
+  foodDescription: string;
+  routeObservations: string;
+  includedItems: string[];
+}
+
+export interface AdminDefaults {
+  // Padrões de Informações Básicas
+  defaultValidityDays: number;
+  defaultDestination: string;
+  defaultDepartureTime: string;
+  defaultReturnTime: string;
+
+  // Padrões de Orçamento & Pagamento
+  defaultPricePerStudent: string;
+  defaultPaymentMethods: string;
+  defaultPaymentLink: string;
+  defaultPaymentPolicy: string;
+
+  // Padrões de Investimento & Repasse (Cláusula 7)
+  defaultShowInvestmentSection: boolean;
+  defaultInvestmentValuePerStudent: string;
+  defaultSchoolTransferValue: string;
+  defaultInstallmentMonths: string;
+
+  // Padrões de Detalhes do Roteiro
+  defaultActivitiesDescription: string;
+  defaultFoodDescription: string;
+  defaultRouteObservations: string;
+
+  // Checklist Padrão
+  defaultIncludedItems: string[];
+
+  // Boxes de Regras e Cancelamento
+  defaultCancellationTerms: string;
+  defaultDocumentationReq: string;
+  defaultInterestResearch: string;
+  defaultPcdPolicy: string;
+  defaultGeneralRules: string;
+  defaultCapacityNotes: string;
+
+  // Contatos da Empresa (Contrato / Envio)
+  companyPhone: string;
+  companyEmail: string;
+
+  // Modelos de Roteiros / Destinos
+  routeTemplates: RouteTemplate[];
+
+  updatedAt?: string;
 }
 
 // Para o html2pdf

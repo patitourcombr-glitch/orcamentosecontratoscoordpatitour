@@ -1,5 +1,4 @@
-
-import { ProposalData } from './types';
+import { AdminDefaults, BankingDetails, ProposalData } from './types';
 
 export const DEFAULT_INCLUDED_ITEMS = [
   "Desenvolvimento das atividades conforme cronograma",
@@ -8,6 +7,7 @@ export const DEFAULT_INCLUDED_ITEMS = [
   "Kit de Primeiros socorros",
   "Seguro viagem",
   "Transporte (ônibus, 46 lugares, com ar condicionado)",
+  "Cortesia para 2 professores por ônibus, e cuidadora (funcionaria da escola) em caso de alunos que requeiram acompanhamento (com laudo)",
   "Atividades no local de visita, com monitoria local",
   "Ingressos para as atrações",
   "Agendamento para visita monitorada"
@@ -59,50 +59,91 @@ export const TEXT_CAPACITY = `É necessário ter pelo menos 35 alunos para a rea
 
 export const DEFAULT_PAYMENT_POLICY = "O compromisso com a vaga se confirma com o pagamento da primeira parcela até o vencimento. Após esse prazo, a vaga fica sujeita à disponibilidade.";
 
-export const getInitialProposalData = (): ProposalData => ({
-  id: undefined,
-  proposalNumber: 'Aguardando...',
-  validityDate: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toLocaleDateString('pt-BR'),
-  schoolName: '',
-  clientName: '',
-  coordinatorName: '',
-  grade: '',
-  logistics: {
-    destination: '',
-    travelDate: '',
-    departureTime: '07:00',
-    returnTime: '17:00',
-  },
-  financial: {
-    studentCount: '',
-    pricePerStudent: '',
-    paymentMethods: 'Pix e Boleto Bancário',
-    installments: [],
-    paymentLink: '',
-    paymentPolicy: DEFAULT_PAYMENT_POLICY,
-  },
-  showInvestmentSection: true,
-  investmentValuePerStudent: '',
-  schoolTransferValue: '',
-  installmentMonths: '',
-  bankingDetails: {
-    recipientName: '',
-    pixKey: '',
-    bank: '',
-    accountType: 'Corrente',
-    agency: '',
-    accountNumber: '',
-    emailReceipt: '',
-  },
-  activitiesDescription: '',
-  foodDescription: '',
-  routeObservations: TEXT_ROUTE_OBSERVATIONS,
-  cancellationTerms: TEXT_CANCELLATION,
-  documentationReq: TEXT_DOCUMENTATION,
-  interestResearch: TEXT_RESEARCH,
-  pcdPolicy: TEXT_PCD,
-  generalRules: TEXT_GENERAL_RULES,
-  capacityNotes: TEXT_CAPACITY,
-  includedItems: [...DEFAULT_INCLUDED_ITEMS],
-  signatureBase64: null,
+export const DEFAULT_COMPANY_PHONE = "5519997474575";
+export const DEFAULT_COMPANY_EMAIL = "patitour.com.br@gmail.com";
+
+export const getEmptyBankingDetails = (): BankingDetails => ({
+  recipientName: '',
+  pixKey: '',
+  bank: '',
+  accountType: 'Corrente',
+  agency: '',
+  accountNumber: '',
+  emailReceipt: '',
 });
+
+export const getFactoryAdminDefaults = (): AdminDefaults => ({
+  defaultValidityDays: 7,
+  defaultDestination: '',
+  defaultDepartureTime: '07:00',
+  defaultReturnTime: '17:00',
+  defaultPricePerStudent: '',
+  defaultPaymentMethods: 'Pix e Boleto Bancário',
+  defaultPaymentLink: '',
+  defaultPaymentPolicy: DEFAULT_PAYMENT_POLICY,
+  defaultShowInvestmentSection: true,
+  defaultInvestmentValuePerStudent: '',
+  defaultSchoolTransferValue: '',
+  defaultInstallmentMonths: '',
+  defaultActivitiesDescription: '',
+  defaultFoodDescription: '',
+  defaultRouteObservations: TEXT_ROUTE_OBSERVATIONS,
+  defaultIncludedItems: [...DEFAULT_INCLUDED_ITEMS],
+  defaultCancellationTerms: TEXT_CANCELLATION,
+  defaultDocumentationReq: TEXT_DOCUMENTATION,
+  defaultInterestResearch: TEXT_RESEARCH,
+  defaultPcdPolicy: TEXT_PCD,
+  defaultGeneralRules: TEXT_GENERAL_RULES,
+  defaultCapacityNotes: TEXT_CAPACITY,
+  companyPhone: DEFAULT_COMPANY_PHONE,
+  companyEmail: DEFAULT_COMPANY_EMAIL,
+  routeTemplates: [],
+});
+
+export const computeValidityDate = (days = 7): string => {
+  const safeDays = Number.isFinite(days) && days > 0 ? days : 7;
+  return new Date(Date.now() + safeDays * 24 * 60 * 60 * 1000).toLocaleDateString('pt-BR');
+};
+
+export const getInitialProposalData = (defaults?: AdminDefaults): ProposalData => {
+  const d = defaults || getFactoryAdminDefaults();
+  return {
+    id: undefined,
+    proposalNumber: 'Aguardando...',
+    validityDate: computeValidityDate(d.defaultValidityDays),
+    schoolName: '',
+    clientName: '',
+    coordinatorName: '',
+    grade: '',
+    logistics: {
+      destination: d.defaultDestination || '',
+      travelDate: '',
+      departureTime: d.defaultDepartureTime || '07:00',
+      returnTime: d.defaultReturnTime || '17:00',
+    },
+    financial: {
+      studentCount: '',
+      pricePerStudent: d.defaultPricePerStudent || '',
+      paymentMethods: d.defaultPaymentMethods || 'Pix e Boleto Bancário',
+      installments: [],
+      paymentLink: d.defaultPaymentLink || '',
+      paymentPolicy: d.defaultPaymentPolicy || DEFAULT_PAYMENT_POLICY,
+    },
+    showInvestmentSection: d.defaultShowInvestmentSection ?? true,
+    investmentValuePerStudent: d.defaultInvestmentValuePerStudent || '',
+    schoolTransferValue: d.defaultSchoolTransferValue || '',
+    installmentMonths: d.defaultInstallmentMonths || '',
+    bankingDetails: getEmptyBankingDetails(),
+    activitiesDescription: d.defaultActivitiesDescription || '',
+    foodDescription: d.defaultFoodDescription || '',
+    routeObservations: d.defaultRouteObservations || TEXT_ROUTE_OBSERVATIONS,
+    cancellationTerms: d.defaultCancellationTerms || TEXT_CANCELLATION,
+    documentationReq: d.defaultDocumentationReq || TEXT_DOCUMENTATION,
+    interestResearch: d.defaultInterestResearch || TEXT_RESEARCH,
+    pcdPolicy: d.defaultPcdPolicy || TEXT_PCD,
+    generalRules: d.defaultGeneralRules || TEXT_GENERAL_RULES,
+    capacityNotes: d.defaultCapacityNotes || TEXT_CAPACITY,
+    includedItems: [...(d.defaultIncludedItems || DEFAULT_INCLUDED_ITEMS)],
+    signatureBase64: null,
+  };
+};
